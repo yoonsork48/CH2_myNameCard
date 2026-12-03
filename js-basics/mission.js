@@ -30,6 +30,8 @@ if (age < 19) {
   baseFee = 30000;
 }
 
+// 구분 청소년/기본요금 40000원
+//console.log(ageGroup, baseFee);
 console.log(`구분: ${ageGroup} / 기본 요금: ${baseFee}원`);
 
 // 3단계. 주말반과 할인
@@ -55,6 +57,12 @@ let fee = baseFee + extraFee;
 if (isMember) {
   fee = Math.round(fee * 0.9);
 }
+
+// 할인쿠폰 적용
+// fee -=(isMember && hasCoupon) ? 5000 : 0;
+
+// 수영기초 주말반, 회원, >> 월 수강료 35500원
+// console.log(`${course} ${isWeekend}반, ${isMember ? "회원" : "비회원"} >> 월 수강료 ${fee}원`)
 
 // 쿠폰 할인
 if (hasCoupon) {
